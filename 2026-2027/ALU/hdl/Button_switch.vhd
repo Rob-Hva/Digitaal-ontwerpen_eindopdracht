@@ -1,9 +1,27 @@
+-------------------------------------------------------------------------------
+-- Title      : Button_switch
+-- Project    : Short description here
+-------------------------------------------------------------------------------
+-- File       : Button_switch.vhd
+-- Author     : Aabee Ceedee  <a.b.ceedee@hva.nl>
+-- Created    : 2026-11-01
+-- Last update: 2026-11-01
+-- Standard   : VHDL'93/02
+-------------------------------------------------------------------------------
+-- Description: Larger description here.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+-- Revisions  :
+-- Date        Version  Author      Description
+-- 2026-03-13  1.0      abeeceedee  Created
+-------------------------------------------------------------------------------
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 
-entity Button_Switch is
+entity Button_switch is
 
 	generic (BTN_AMT 	: integer := 5;	-- amount of buttons
 				DBNC_SMPL_LNGTH  : integer := 8);	-- debounce samples per button	
@@ -15,9 +33,9 @@ entity Button_Switch is
 		  released_event 	: out std_logic_vector(BTN_AMT-1 downto 0);
 		  switch 			: out std_logic_vector(BTN_AMT-1 downto 0));
 		  
-end entity Button_Switch;
+end entity Button_switch;
 
-architecture behaviour of Button_Switch is 
+architecture behaviour of Button_switch is 
 
 	constant read_threshold : integer := 50000; 	-- 1ms/20ns = 50000.
 

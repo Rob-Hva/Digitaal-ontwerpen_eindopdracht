@@ -1,3 +1,21 @@
+-------------------------------------------------------------------------------
+-- Title      : ALU
+-- Project    : Short description here
+-------------------------------------------------------------------------------
+-- File       : ALU.vhd
+-- Author     : Aabee Ceedee  <a.b.ceedee@hva.nl>
+-- Created    : 2026-11-01
+-- Last update: 2026-11-01
+-- Standard   : VHDL'93/02
+-------------------------------------------------------------------------------
+-- Description: Larger description here.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+-- Revisions  :
+-- Date        Version  Author      Description
+-- 2026-03-13  1.0      abeeceedee  Created
+-------------------------------------------------------------------------------
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -9,9 +27,9 @@ entity ALU is
 	generic (BIT_AMT : integer := 4);
 	
 	port(op			: in unsigned(4-1 downto 0);  -- This input controls the opperation type.
-		  a 			: in std_logic_vector(BIT_AMT-1 downto 0);
-		  b 			: in std_logic_vector(BIT_AMT-1 downto 0);
-		  z 			: out std_logic_vector(BIT_AMT-1 downto 0);
+		  a 		: in std_logic_vector(BIT_AMT-1 downto 0);
+		  b 		: in std_logic_vector(BIT_AMT-1 downto 0);
+		  z 		: out std_logic_vector(BIT_AMT-1 downto 0);
 		  carry_in	: in std_logic;
 		  carry_out	: out std_logic);
 		  
@@ -19,23 +37,25 @@ end entity ALU;
 
 architecture behaviour of ALU is
 
-	constant INC_A 	: unsigned(4-1 downto 0) := "0000"; -- Z = A + 1
-	constant DEC_A 	: unsigned(4-1 downto 0) := "0001"; -- Z = A - 1
-	constant ADD_A_B 	: unsigned(4-1 downto 0) := "0010"; -- Z = A + B
-	constant ADC_A_B 	: unsigned(4-1 downto 0) := "0011"; -- Z = A + B + C_in
-	constant SUB_A_B 	: unsigned(4-1 downto 0) := "0100"; -- Z = A - B
-	constant SBC_A_B 	: unsigned(4-1 downto 0) := "0101"; -- Z = A - B - C_in
-	constant PASS_A 	: unsigned(4-1 downto 0) := "0110"; -- Z = A
-	constant PASS_B 	: unsigned(4-1 downto 0) := "0111"; -- Z = B
+	constant AMNT_OP_BITS :integer := 4; -- Amount of bits that the opcode contains.
+
+	constant INC_A 		: unsigned(AMNT_OP_BITS-1 downto 0) := "0000"; -- Z = A + 1
+	constant DEC_A 		: unsigned(AMNT_OP_BITS-1 downto 0) := "0001"; -- Z = A - 1
+	constant ADD_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "0010"; -- Z = A + B
+	constant ADC_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "0011"; -- Z = A + B + C_in
+	constant SUB_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "0100"; -- Z = A - B
+	constant SBC_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "0101"; -- Z = A - B - C_in
+	constant PASS_A 	: unsigned(AMNT_OP_BITS-1 downto 0) := "0110"; -- Z = A
+	constant PASS_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "0111"; -- Z = B
 	
-	constant AND_A_B 	: unsigned(4-1 downto 0) := "1000"; -- Z = A AND B
-	constant OR_A_B 	: unsigned(4-1 downto 0) := "1001"; -- Z = A OR B
-	constant XOR_A_B 	: unsigned(4-1 downto 0) := "1010"; -- Z = A XOR B
-	constant NOT_A		: unsigned(4-1 downto 0) := "1011"; -- Z = NOT A
-	constant SHL_A		: unsigned(4-1 downto 0) := "1100"; -- Z = SHL A
-	constant ROL_A		: unsigned(4-1 downto 0) := "1101"; -- Z = ROL A
-	constant SHR_A		: unsigned(4-1 downto 0) := "1110"; -- Z = SHR A
-	constant ROR_A		: unsigned(4-1 downto 0) := "1111"; -- Z = ROR A
+	constant AND_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "1000"; -- Z = A AND B
+	constant OR_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "1001"; -- Z = A OR B
+	constant XOR_A_B 	: unsigned(AMNT_OP_BITS-1 downto 0) := "1010"; -- Z = A XOR B
+	constant NOT_A		: unsigned(AMNT_OP_BITS-1 downto 0) := "1011"; -- Z = NOT A
+	constant SHL_A		: unsigned(AMNT_OP_BITS-1 downto 0) := "1100"; -- Z = SHL A
+	constant ROL_A		: unsigned(AMNT_OP_BITS-1 downto 0) := "1101"; -- Z = ROL A
+	constant SHR_A		: unsigned(AMNT_OP_BITS-1 downto 0) := "1110"; -- Z = SHR A
+	constant ROR_A		: unsigned(AMNT_OP_BITS-1 downto 0) := "1111"; -- Z = ROR A
 
 	signal z_buffer : std_logic_vector(BIT_AMT downto 0);
 	

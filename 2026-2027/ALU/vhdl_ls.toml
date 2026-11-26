@@ -1,0 +1,6 @@
+[libraries]
+
+lib.files = [
+"hdl/ALU.vhd",
+"sim/ALU_tb.vhd",
+]
