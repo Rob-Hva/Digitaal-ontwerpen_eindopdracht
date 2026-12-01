@@ -1,0 +1,6 @@
+[libraries]
+
+lib.files = [
+"hdl/Button_switch.vhd",
+"sim/Button_switch_tb.vhd",
+]
