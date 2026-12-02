@@ -1,0 +1,6 @@
+[libraries]
+
+lib.files = [
+"hdl/Nbit_register.vhd",
+"sim/Nbit_register_tb.vhd",
+]
